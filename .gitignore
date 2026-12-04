@@ -1,0 +1,8 @@
+# Generated demonstration state and Python bytecode.
+__pycache__/
+*.py[cod]
+*.sqlite
+*.sqlite-*
+demo-output/
+demo-output-*/
+evidence.json
