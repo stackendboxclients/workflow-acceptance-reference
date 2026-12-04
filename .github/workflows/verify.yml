@@ -1,0 +1,27 @@
+name: Verify workflow acceptance reference
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the reference
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Run the acceptance tests
+        run: python -B -m unittest -v test_workflow_acceptance.py
+      - name: Run a fresh synthetic demonstration
+        run: python -B workflow_acceptance.py --demo --directory demo-output
